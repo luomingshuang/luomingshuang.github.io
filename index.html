@@ -1,53 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
   <meta charset="UTF-8">
   <meta name="author" content="Mingshuang Luo">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mingshuang Luo (罗明双) — AI Researcher at Tencent. Human-centric generative intelligence, motion & video generation, real-time interactive generation.">
+  <title>Mingshuang Luo | 罗明双</title>
+
+  <link rel="icon" type="image/jpeg" href="./images/lms.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" type="text/css" href="./style/stylesheet.css">
+
+  <!-- theme bootstrap: avoid flash of wrong theme -->
   <script>
     (function () {
-      var a_idx = 0;
-      window.onclick = function (event) {
-        var a = new Array("✨", "🤖", "🥳", "👋", "💓", "🐽", "👽", "😻", "💪");
-
-        var heart = document.createElement("b");
-        heart.onselectstart = new Function('event.returnValue=false');
-
-        document.body.appendChild(heart).innerHTML = a[a_idx];
-        a_idx = (a_idx + 1) % a.length;
-        heart.style.cssText = "position: fixed;left:-100%;";
-
-        var f = 16,
-          x = event.clientX - f / 2,
-          y = event.clientY - f,
-          c = randomColor(),
-          a = 1,
-          s = 1.2;
-
-        var timer = setInterval(function () {
-          if (a <= 0) {
-            document.body.removeChild(heart);
-            clearInterval(timer);
-          } else {
-            heart.style.cssText = "font-size:16px;cursor: default;position: fixed;color:" +
-              c + ";left:" + x + "px;top:" + y + "px;opacity:" + a + ";transform:scale(" +
-              s + ");";
-
-            y--;
-            a -= 0.016;
-            s += 0.002;
-          }
-        }, 15)
-
-      }
-      function randomColor() {
-
-        return "rgb(" + (~~(Math.random() * 255)) + "," + (~~(Math.random() * 255)) + "," + (~~(Math
-          .random() * 255)) + ")";
-
-      }
-    }());
+      try {
+        var saved = localStorage.getItem('ms-theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) { /* keep light */ }
+    })();
   </script>
 
   <!-- Google tag (gtag.js) -->
@@ -56,493 +31,685 @@
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
-
     gtag('config', 'G-66DNLPJ6PY');
-  </script>
-
-  <title>Mingshuang Luo | 罗明双</title>
-
-  <link rel="stylesheet" type="text/css" href="./style/stylesheet.css">
-  <link rel="icon" type="image/jpeg" href="./images/lms.jpg">
-  <script type="text/javascript">
-    function hideshow(which) {
-      if (!document.getElementById)
-        return
-      if (which.style.display == "block")
-        which.style.display = "none"
-      else
-        which.style.display = "block"
-    }
   </script>
 </head>
 
-<!-- bib hide -->
-
-<!-- body -->
-
 <body>
-  <!-- self-intro -->
-  <table
-    style="width:100%;max-width:800px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-    <tbody>
-      <tr style="padding:0px">
-        <td style="padding:0px">
-          <table
-            style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-            <tbody>
-              <tr style="padding:0px">
-                <td style="padding:2%;width:55%;vertical-align:middle">
-                  <p style="text-align:center">
-                    <span class="name">Mingshuang Luo | 罗明双</span>
-                  </p>
-                  <p style="text-align: justify">
-                    I am an AI Researcher at Tencent. My research focuses on human-centric generative intelligence, including human motion/video generation, human–object and human–scene interaction, and physically plausible motion synthesis. I am also interested in real-time interactive generation, humanoid robot control, vision-language-action (VLA) models, and video generation.
-                  </p>
-                  <p style="text-align: justify">
-                    I received my Ph.D. in Computer Science and Technology from <b>the Institute of Computing Technology (ICT), Chinese Academy of Sciences (CAS)</b>, in 2026, under the supervision of <a
-                      href="https://scholar.google.com/citations?user=LX6MnNsAAAAJ&amp;hl=en">Prof. Hong Chang</a> and <a
-                      href="https://scholar.google.com/citations?user=VfS4cisAAAAJ&amp;hl=en">Associate Prof. Ruibing Hou</a>. I received my master's degree in Computer Technology from the <b>University of Chinese Academy of Sciences (UCAS)</b> in 2021, under the supervision of <a href="https://scholar.google.com/citations?user=Vkzd7MIAAAAJ&amp;hl=en">Prof. Shiguang Shan</a> and <a href="https://scholar.google.com/citations?user=8wizL74AAAAJ&amp;hl=en">Associate Prof. Shuang Yang</a>.
-                  </p>
-                  <p style="text-align: justify">
-                    Before starting my doctoral studies, I worked as an AI Algorithm Engineer at <b>Xiaomi AI Lab</b> from June 2021 to August 2022, under the supervision of <a href="https://scholar.google.com/citations?user=y_-5FWAAAAAJ&amp;hl=zh-CN&amp;oi=ao">Dr. Daniel Povey (IEEE Fellow)</a>.
-                  </p>
+  <!-- scroll progress -->
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
 
-                  <p style="text-align:center">
-                    <a href="mailto:luomingshuang841@gmail.com">Email</a>
-                    &nbsp;/&nbsp;
-                    <!-- <a href="data/ZhangJiaxu-CV-2026.pdf">CV</a>
-                    &nbsp;/&nbsp; -->
-                    <a href="https://scholar.google.com/citations?user=LeSGNnMAAAAJ&amp;hl=zh-CN">Google
-                      Scholar</a> &nbsp;/&nbsp;
-                    <a href="https://github.com/luomingshuang">Github</a>
-                    <!-- &nbsp;/&nbsp;
-                    <a href="images/wechat.jpg">WeChat</a> -->
-                  </p>
-                </td>
-                <td style="padding:0%; width:26%; max-width:26%;">
-                  <br>
-                  <!-- Carousel for profile photos -->
-                  <div style="width:100%; max-width:180px; margin:auto; position:relative;">
-                    <div id="profileCarousel" style="overflow:hidden; position:relative;">
-                      <img src="./images/lms.jpg" alt="profile gif" class="hoverZoomLink"
-                        style="width:100%; display:block; cursor:pointer;" id="carouselImg" onclick="nextCarousel()">
-                    </div>
-                    <!-- Carousel emoji buttons below the image -->
-                    <!-- <div style="display:flex; justify-content:center; align-items:center; margin-top:10px; gap:16px;">
-                      <span id="carouselDot0" style="font-size:20px; cursor:pointer;" onclick="setCarousel(0)">🥰</span>
-                      <span id="carouselDot1" style="font-size:20px; cursor:pointer;" onclick="setCarousel(1)">🤡</span>
-                    </div> -->
-                  </div>
-                  <script>
-                    const carouselImages = [
-                      { src: "./images/lms.jpg", alt: "profile jpg" },
-                      // { src: "./images/jiaxuzhang.gif", alt: "profile gif" }
-                    ];
-                    let carouselIdx = 0;
-                    function updateCarousel() {
-                      const img = document.getElementById('carouselImg');
-                      img.src = carouselImages[carouselIdx].src;
-                      img.alt = carouselImages[carouselIdx].alt;
-                      // Update emoji style (bold for selected)
-                      for (let i = 0; i < carouselImages.length; i++) {
-                        const dot = document.getElementById('carouselDot' + i);
-                        if (dot) {
-                          dot.style.filter = (i === carouselIdx) ? "drop-shadow(0 0 2px #fba524)" : "none";
-                          dot.style.opacity = (i === carouselIdx) ? "1" : "0.5";
-                        }
-                      }
-                    }
-                    function setCarousel(idx) {
-                      carouselIdx = idx;
-                      updateCarousel();
-                    }
-                    function nextCarousel() {
-                      carouselIdx = (carouselIdx + 1) % carouselImages.length;
-                      updateCarousel();
-                    }
-                    // Initialize emoji on page load
-                    updateCarousel();
-                  </script>
-                </td>
-                <!-- <td style="padding:5%;width:37%;max-width:37%"> 
-              <img style="width:100%;max-width:100%" alt="profile photo" src="images/face3.jpg" class="hoverZoomLink">
-              <a href="https://hits.seeyoufarm.com" target="_blank"><img src="https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Fgeng-haoran.github.io&count_bg=%23FF8400&title_bg=%23545353&icon=tableau.svg&icon_color=%23F3F209&title=hits&edge_flat=false"/></a>
-            </td> -->
-              </tr>
-            </tbody>
-          </table>
+  <div class="layout">
 
-          <!-- News -->
-          <span class="section-heading">News</span><br>
-          <div class="news-container">
-            <table
-              style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-              <tbody>
-
-                <!-- <br> -->
-
-                <tr>
-                  <td style="padding:0px;width:100%;vertical-align:middle">
-                    <ul style="margin:14px 0;padding-left:20px">
-                      <li style="margin-bottom:14px">[2026/02] 🎉 <a href="https://arxiv.org/abs/2601.21716">DreamActor-M2</a> was accepted by SIGGRAPH 2026.</li>
-                      <li style="margin-bottom:14px">[2026/01] 🎉 <a href="https://arxiv.org/abs/2601.13133">CLASP</a> was accepted by IEEE TMM 2026.</li>
-                      <li style="margin-bottom:14px">[2025/06] 🎉 <a href="https://arxiv.org/abs/2411.14951">Morph</a> was accepted by ICCV 2025.</li>
-                      <li style="margin-bottom:14px">[2024/09] 🎉 <a href="https://arxiv.org/abs/2411.14951">M<sup>3</sup>GPT</a> was accepted by NeurIPS 2024.</li>
-                      <li style="margin-bottom:14px">[2024/09] 🎉 One paper was accepted by Briefings in Bioinformatics 2024.</li>
-                      <li style="margin-bottom:14px">[2023/06] 🎉 Two papers were accepted by ICASSP 2023.</li>
-                      <li style="margin-bottom:14px">[2022/06] 🎉 One paper was accepted by Interspeech 2022.</li>
-                      <li style="margin-bottom:14px">[2020/05] 🎉 One paper was accepted by BMVC 2020.</li>
-                      <li>[2020/03] 🎉 One paper was accepted by IEEE FG 2020.</li>
-                    </ul>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <a href="#about" class="avatar-link" aria-label="About Mingshuang Luo">
+          <div class="avatar-ring">
+            <img src="./images/lms.jpg" alt="Mingshuang Luo" class="avatar">
           </div>
-          <script>
-            const newsContainer = document.querySelector('.news-container');
-            let isScrolling;
+        </a>
 
-            newsContainer.addEventListener('scroll', () => {
-              newsContainer.classList.add('scrolling');
-              window.clearTimeout(isScrolling);
-              isScrolling = setTimeout(() => {
-                newsContainer.classList.remove('scrolling');
-              }, 1000);
-            });
-          </script>
+        <h1 class="side-name">Mingshuang Luo</h1>
+        <div class="side-name-cn">罗明双</div>
+        <div class="side-role"><span class="status-dot"></span> AI Researcher @ Tencent</div>
+        <div class="side-dept">IEG · Motus AI</div>
 
-          <!-- Research -->
-          <br>
-          <span class="section-heading">Research</span><br>
-          <table
-            style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-            <tbody>
+        <div class="side-divider"></div>
 
-              <!-- Publications -->
-              <tr>
-                <td style="padding:20px;width:25%;vertical-align:middle">
-                  <img src="images/dreamactor-m2.png" width="200" height="150" alt="DreamActor-M2 preview">
-                </td>
-                <td style="padding:20px;width:75%;vertical-align:middle">
-                  <a href="https://grisoon.github.io/DreamActor-M2/">
-                    <span class="papertitle">DreamActor-M2: Universal Character Image Animation via Spatiotemporal In-Context Learning</span>
-                  </a>
-                  <br>
-                  <strong>Mingshuang Luo*</strong>, Shuang Liang*, Zhengkun Rong*, Yuxuan Luo†, Tianshu Hu§, Ruibing Hou§, Hong Chang, Yong Li, Yuan Zhang, Mingyuan Gao
-                  <br>
-                  <em>Tech Report</em>, 2026
-                  <br>
-                  <a href="https://grisoon.github.io/DreamActor-M2/">project
-                    page </a> / <a href="https://arxiv.org/abs/2601.21716">arxiv </a>
-                  <br>
-                  <p>We present DreamActor-M2, a universal character image animation framework that reformulates motion conditioning as a spatiotemporal in-context learning task. Our design harnesses the inherent generative priors of video foundation models while facilitating a critical evolution toward pose-free, end-to-end motion transfer directly from raw videos.</p>
-                </td>
-              </tr>
+        <nav class="side-links" aria-label="Social links">
+          <a href="mailto:luomingshuang841@gmail.com" class="icon-link" title="Email" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m2 7 10 7 10-7"/></svg>
+          </a>
+          <a href="https://scholar.google.com/citations?user=LeSGNnMAAAAJ&hl=zh-CN" target="_blank" rel="noopener" class="icon-link" title="Google Scholar" aria-label="Google Scholar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 4 2 10l10 6 10-6Z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 10v6"/></svg>
+          </a>
+          <a href="https://github.com/luomingshuang" target="_blank" rel="noopener" class="icon-link" title="GitHub" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2.2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.42.36.79 1.07.79 2.16v3.2c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          </a>
+        </nav>
 
-              <tr>
-                <td style="padding:20px;width:25%;vertical-align:middle">
-                  <img src="images/flowact-r1.png" width="200" height="150" alt="FlowAct-R1 preview">
-                </td>
-                <td style="padding:20px;width:75%;vertical-align:middle">
-                  <a href="https://grisoon.github.io/FlowAct-R1/">
-                    <span class="papertitle">FlowAct-R1: Towards Interactive Humanoid Video Generation</span>
-                  </a>
-                  <br>
-                  <strong>FlowAct Team, ByteDance Intelligent Creation</strong>
-                  <br>
-                  <em>Tech Report</em>, 2026
-                  <br>
-                  <a href="https://grisoon.github.io/FlowAct-R1/">project
-                    page </a> / <a href="https://arxiv.org/abs/2601.10103">arxiv </a>
-                  <br>
-                  <p>We present FlowAct-R1, a novel framework that enables lifelike, responsive, and high-fidelity
-                    humanoid video generation for seamless real-time interaction.</p>
-                </td>
-              </tr>
+        <div class="side-email">
+          <a href="mailto:luomingshuang841@gmail.com">luomingshuang841@gmail.com</a>
+        </div>
 
-              <tr>
-                <td style="padding:20px;width:25%;vertical-align:middle">
-                  <img src="images/clasp.png" width="200" height="150" alt="CLASP preview">
-                </td>
-                <td style="padding:20px;width:75%;vertical-align:middle">
-                  <a href="https://arxiv.org/pdf/2601.13133">
-                    <span class="papertitle">CLIP-Guided Adaptable Self-Supervised Learning for Human-Centric Visual Tasks</span>
-                  </a>
-                  <br>
-                  <strong>Mingshuang Luo</strong>, Ruibing Hou*, Bo Chao, Hong Chang, Zimo Liu*, Yaowei Wang, Shiguang Shan
-                  <br>
-                  <em>IEEE TMM</em>, 2026
-                  <br>
-                  <a href="https://arxiv.org/abs/2601.13133">project
-                    page </a> / <a href="https://arxiv.org/abs/2601.13133">arxiv </a>
-                  <br>
-                  <p>We propose CLASP (CLIP-guided Adaptable Self-suPervised
-                  learning), a novel framework designed for unsupervised pretraining in human-centric visual tasks.</p>
-                </td>
-              </tr>
+        <div class="side-divider"></div>
 
-              <tr>
-                <td style="padding:20px;width:25%;vertical-align:middle">
-                  <img src="images/morph.png" width="200" height="150" alt="Morph preview">
-                </td>
-                <td style="padding:20px;width:75%;vertical-align:middle">
-                  <a href="https://arxiv.org/abs/2411.14951">
-                    <span class="papertitle">Morph: A Motion-free Physics Optimization Framework for Human Motion Generation</span>
-                  </a>
-                  <br>
-                  Zhuo Li*, <strong>Mingshuang Luo*</strong>, Ruibing Hou†, Xin Zhao, Hao Liu, Hong Chang, Zimo Liu, Chen Li
-                  <br>
-                  
-                  <em>ICCV</em>, 2025
-                  <br>
-                  <a href="https://arxiv.org/abs/2411.14951">project
-                    page </a> / <a href="https://arxiv.org/abs/2411.14951">arxiv </a>
-                  <br>
-                  <p>We propose Morph, a Motion-Free physics optimization framework, consisting of a Motion Generator and a Motion Physics Refinement module, for enhancing physical plausibility without relying on expensive real-world motion data. </p>
-                </td>
-              </tr>
+        <div class="side-interests">
+          <div class="side-label">RESEARCH INTERESTS</div>
+          <div class="tag-cloud">
+            <span class="tag">Human-centric AI</span>
+            <span class="tag">Motion Generation</span>
+            <span class="tag">Video Generation</span>
+            <span class="tag">Embodied AI</span>
+            <span class="tag">Real-time Interaction</span>
+            <span class="tag">VLA Models</span>
+            <span class="tag">Humanoid Control</span>
+          </div>
+        </div>
 
-              <tr>
-                <td style="padding:20px;width:25%;vertical-align:middle">
-                  <img src="images/m3gpt.png" width="200" height="150" alt="M3GPT preview">
-                </td>
-                <td style="padding:20px;width:75%;vertical-align:middle">
-                  <a href="https://arxiv.org/abs/2405.16273">
-                    <span class="papertitle">M<sup>3</sup>GPT: An Advanced Multimodal, Multitask Framework for Motion Comprehension and Generation</span>
-                  </a>
-                  <br>
-                  <strong>Mingshuang Luo</strong>, Ruibing Hou*, Zhuo Li, Hong Chang, Zimo Liu, Yaowei Wang, Shiguang Shan
-                  <br>
-                  <em>NeurIPS</em>, 2024
-                  <br>
-                  <a href="https://arxiv.org/abs/2405.16273">project
-                    page </a> / <a href="https://arxiv.org/abs/2405.16273">arxiv </a>
-                  <br>
-                  <p>We present M<sup>3</sup>GPT, an advanced Multimodal, Multitask framework for Motion comprehension and generation.</p>
-                </td>
-              </tr>
-              <!-- End publications -->
+        <div class="side-divider"></div>
 
-            </tbody>
-          </table>
+        <div class="side-foot">
+          <span class="side-loc">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Shenzhen, China
+          </span>
+          <button class="theme-toggle" id="themeToggle" title="Toggle dark mode" aria-label="Toggle dark mode">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
 
-          <!-- Services -->
-          <!-- <br><heading>Services</heading><br><table style="width:90%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-      <tr>
-        
-        
-        
-      <td style="padding:0px;width:100%;vertical-align:middle">
-        <p>
-          </p><li>Reviewer: SIGGRAPH, NeurIPS, AAAI</li>
-        <p></p>
-      </td>
-    </tr>
-  </tbody></table> -->
+    <!-- ============ MAIN ============ -->
+    <main class="main">
 
-          <!-- Work Experience -->
-          <br>
-          <span class="section-heading">Work Experience</span><br><br>
-          <table width="100%" align="center" border="0" cellpadding="10" style="border-spacing: 20px;">
-            <tbody>
-              <tr>
-                <td style="padding-left:18px;padding-right:20px;width:20%;vertical-align:middle">
-                  <img src="./images/tencent.svg" style="width:105px;height:70px;object-fit:contain" alt="Tencent logo">
-                </td>
-                <td width="80%" style="vertical-align:middle">
-                  <strong><a href="https://www.tencent.com/" target="_blank">
-                      <span class="papertitle">Tencent</span>
-                    </a></strong>
-                  <br> <em>2026.07 - Present</em><br>
-                  <strong>AI Researcher</strong>
-                </td>
-              </tr>
+      <!-- sticky top nav -->
+      <nav class="topnav" id="topnav" aria-label="Sections">
+        <a href="#about" class="active" data-nav="about">About</a>
+        <a href="#news" data-nav="news">News</a>
+        <a href="#research" data-nav="research">Research</a>
+        <a href="#experience" data-nav="experience">Experience</a>
+        <a href="#education" data-nav="education">Education</a>
+      </nav>
 
-              <tr>
-                <td style="padding-left:18px;padding-right:20px;width:20%;vertical-align:middle">
-                  <img src="./images/bytedance.svg" style="width:105px;height:70px;object-fit:contain" alt="ByteDance logo">
-                </td>
-                <td width="80%" style="vertical-align:middle">
-                  <strong><a href="https://www.bytedance.com/" target="_blank">
-                      <span class="papertitle">ByteDance</span>
-                    </a></strong>
-                  <br> <em>2025.04 - 2026.01</em><br>
-                  <strong>Research Intern</strong>
-                </td>
-              </tr>
+      <!-- ---------- ABOUT ---------- -->
+      <section id="about" class="section reveal">
+        <h2 class="section-title"><span class="emoji">👋</span> About Me</h2>
+        <div class="about-body">
+          <p>I am an <strong>AI Researcher at Tencent</strong>. My research focuses on human-centric generative intelligence, including human motion/video generation, human–object and human–scene interaction, and physically plausible motion synthesis. I am also interested in real-time interactive generation, humanoid robot control, vision-language-action (VLA) models, and video generation.</p>
+          <p>I received my Ph.D. in Computer Science and Technology from <strong>the Institute of Computing Technology (ICT), Chinese Academy of Sciences (CAS)</strong> in 2026, under the supervision of <a href="https://scholar.google.com/citations?user=LX6MnNsAAAAJ&hl=en" target="_blank" rel="noopener">Prof. Hong Chang</a> and <a href="https://scholar.google.com/citations?user=VfS4cisAAAAJ&hl=en" target="_blank" rel="noopener">Associate Prof. Ruibing Hou</a>. I received my master's degree in Computer Technology from the <strong>University of Chinese Academy of Sciences (UCAS)</strong> in 2021, under the supervision of <a href="https://scholar.google.com/citations?user=Vkzd7MIAAAAJ&hl=en" target="_blank" rel="noopener">Prof. Shiguang Shan (IEEE Fellow)</a> and <a href="https://scholar.google.com/citations?user=8wizL74AAAAJ&hl=en" target="_blank" rel="noopener">Associate Prof. Shuang Yang</a>.</p>
+          <p>Before starting my doctoral studies, I worked as an AI Algorithm Engineer at <strong>Xiaomi AI Lab</strong> from June 2021 to August 2022, under the supervision of <a href="https://scholar.google.com/citations?user=y_-5FWAAAAAJ&hl=zh-CN&oi=ao" target="_blank" rel="noopener">Dr. Daniel Povey (IEEE Fellow)</a>.</p>
+        </div>
+        <div class="about-cta">
+          <a href="mailto:luomingshuang841@gmail.com" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m2 7 10 7 10-7"/></svg>
+            Get in touch
+          </a>
+          <a href="https://scholar.google.com/citations?user=LeSGNnMAAAAJ&hl=zh-CN" target="_blank" rel="noopener" class="btn btn-ghost">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 4 2 10l10 6 10-6Z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 10v6"/></svg>
+            Google Scholar
+          </a>
+        </div>
+      </section>
 
-              <tr>
-                <td style="padding-left:18px;padding-right:20px;width:20%;vertical-align:middle">
-                  <img src="./images/xiaomi.svg" style="width:105px;height:70px;object-fit:contain" alt="Xiaomi logo">
-                </td>
-                <td width="80%" style="vertical-align:middle">
-                  <strong><a href="https://www.mi.com/index.html" target="_blank">
-                      <span class="papertitle">Xiaomi Group</span>
-                    </a></strong>
-                  <br> <em>2021.06 - 2022.08</em><br>
-                  <strong>AI Algorithm Engineer</strong>
-                </td>
-              </tr>
+      <!-- ---------- NEWS ---------- -->
+      <section id="news" class="section reveal">
+        <h2 class="section-title"><span class="emoji">🔥</span> News</h2>
+        <ul class="news-list" id="newsList">
+          <li><span class="news-date">2026/11</span><span class="news-text">🤖 <a href="https://syuan8889.github.io/AGLR-project/" target="_blank" rel="noopener">AGLR</a> — fine-grained humanoid motion generation &amp; editing with real-world <strong>Unitree G1</strong> deployment — was released on arXiv.</span></li>
+          <li><span class="news-date">2026/11</span><span class="news-text">🚀 <a href="https://arxiv.org/abs/2611.13626" target="_blank" rel="noopener">FlashMotion</a>, our ultra-fast long-term 3D motion generation work, was released on arXiv.</span></li>
+          <li class="news-more-item"><span class="news-date">2026</span><span class="news-text">📘 <a href="https://arxiv.org/abs/2604.19105" target="_blank" rel="noopener">EgoMotion</a> on egocentric vision-language motion generation was accepted by <strong>IEEE TPAMI</strong>.</span></li>
+          <li class="news-more-item"><span class="news-date">2025/09</span><span class="news-text">🎉 <a href="https://arxiv.org/abs/2509.23635" target="_blank" rel="noopener">MotionVerse</a>, a unified framework for motion comprehension, generation and editing, was released on arXiv.</span></li>
+          <li><span class="news-date">2026/02</span><span class="news-text">🎉 <a href="https://arxiv.org/abs/2601.21716" target="_blank" rel="noopener">DreamActor-M2</a> was accepted by <strong>SIGGRAPH 2026</strong>.</span></li>
+          <li><span class="news-date">2026/01</span><span class="news-text">🎉 <a href="https://arxiv.org/abs/2601.13133" target="_blank" rel="noopener">CLASP</a> was accepted by <strong>IEEE TMM 2026</strong>.</span></li>
+          <li><span class="news-date">2025/06</span><span class="news-text">🎉 <a href="https://arxiv.org/abs/2411.14951" target="_blank" rel="noopener">Morph</a> was accepted by <strong>ICCV 2025</strong>.</span></li>
+          <li><span class="news-date">2024/09</span><span class="news-text">🎉 <a href="https://arxiv.org/abs/2411.14951" target="_blank" rel="noopener">M<sup>3</sup>GPT</a> was accepted by <strong>NeurIPS 2024</strong>.</span></li>
+          <li class="news-more-item"><span class="news-date">2024/09</span><span class="news-text">🎉 One paper was accepted by <strong>Briefings in Bioinformatics 2024</strong>.</span></li>
+          <li class="news-more-item"><span class="news-date">2023/06</span><span class="news-text">🎉 Two papers were accepted by <strong>ICASSP 2023</strong>.</span></li>
+          <li class="news-more-item"><span class="news-date">2022/06</span><span class="news-text">🎉 One paper was accepted by <strong>Interspeech 2022</strong>.</span></li>
+          <li class="news-more-item"><span class="news-date">2020/05</span><span class="news-text">🎉 One paper was accepted by <strong>BMVC 2020</strong>.</span></li>
+          <li class="news-more-item"><span class="news-date">2020/03</span><span class="news-text">🎉 One paper was accepted by <strong>IEEE FG 2020</strong>.</span></li>
+        </ul>
+        <button class="news-toggle" id="newsToggle" aria-expanded="false">
+          <span>Show all news</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+      </section>
 
-              <tr>
-                <td style="padding-left:18px;padding-right:20px;width:20%;vertical-align:middle">
-                  <img src="./images/jd.svg" style="width:105px;height:70px;object-fit:contain" alt="JD Technology logo">
-                </td>
-                <td width="80%" style="vertical-align:middle">
-                  <strong><a href="https://www.jd.com/" target="_blank">
-                      <span class="papertitle">JD Technology</span>
-                    </a></strong>
-                  <br> <em>2020.06 - 2020.09</em><br>
-                  <strong>Intern</strong>
-                </td>
-              </tr>
+      <!-- ---------- RESEARCH ---------- -->
+      <section id="research" class="section reveal">
+        <h2 class="section-title"><span class="emoji">📝</span> Research</h2>
 
-            </tbody>
-          </table>
+        <p class="research-intro">A unified view of my work across <strong>human-centric generative intelligence</strong> — from motion &amp; video generation to embodied intelligence — together with my earlier research in speech and audio. Select a topic to filter.</p>
 
-          <!-- Education -->
-          <br>
-          <span class="section-heading">Education</span><br><br>
-          <table width="100%" align="center" border="0" cellpadding="10" style="border-spacing: 20px;">
-            <tbody>
-              <tr>
-                <td style="padding-left:18px;padding-right:20px;width:20%;vertical-align:middle"><img
-                    src="./images/ict.png" width="105" alt="ICT logo"></td>
-                <td width="80%" style="vertical-align:middle">
-                  <strong><a href="https://www.ict.ac.cn/" target="_blank">
-                      <span class="papertitle">Institute of Computing Technology (ICT), Chinese Academy of Sciences (CAS)</span>
-                    </a></strong>
-                  <br> <em>2022.08 - 2026.06, Beijing</em><br>
-                  I received my <strong>Ph.D. in Computer Science and Technology</strong> in 2026.
-                  <br> Research Advisors: Prof. <a href="https://scholar.google.com/citations?user=LX6MnNsAAAAJ&amp;hl=zh-CN"
-                    target="_blank">Hong Chang</a> and Associate Prof. <a href="https://scholar.google.com/citations?user=VfS4cisAAAAJ&amp;hl=en"
-                    target="_blank">Ruibing Hou</a>
-                </td>
-              </tr>
+        <div class="filters" id="filters" role="tablist" aria-label="Filter publications">
+          <button class="filter active" data-filter="all" role="tab" aria-selected="true">All <span class="filter-count">19</span></button>
+          <button class="filter" data-filter="embodied" role="tab" aria-selected="false">🤖 Embodied &amp; Robotics <span class="filter-count">2</span></button>
+          <button class="filter" data-filter="motion" role="tab" aria-selected="false">🏃 Motion Generation <span class="filter-count">4</span></button>
+          <button class="filter" data-filter="video" role="tab" aria-selected="false">🎬 Video &amp; Animation <span class="filter-count">2</span></button>
+          <button class="filter" data-filter="rep" role="tab" aria-selected="false">🧠 Representation <span class="filter-count">1</span></button>
+          <button class="filter" data-filter="speech" role="tab" aria-selected="false">🎙️ Speech &amp; Earlier <span class="filter-count">10</span></button>
+        </div>
 
-              <tr>
-                <td style="padding-left:18px;padding-right:20px;width:20%;vertical-align:middle"><img
-                    src="./images/cas.png" width="100" alt="UCAS logo"></td>
-                <td width="80%" style="vertical-align:middle">
-                  <strong><a href="https://www.ucas.ac.cn/" target="_blank">
-                      <span class="papertitle">University of Chinese
-                        Academy of Sciences (UCAS)</span>
-                    </a></strong>
-                  <br> <em>2018.09 - 2021.07, Beijing</em><br> I received my <strong>master's degree in Computer Technology</strong> in 2021.
-                  <br> Research Advisors: Prof. <a href="https://scholar.google.com/citations?user=Vkzd7MIAAAAJ&amp;hl=zh-CN" target="_blank">Shiguang Shan</a> and Associate Prof. <a href="https://scholar.google.com/citations?user=8wizL74AAAAJ&amp;hl=en" target="_blank">Shuang Yang</a>
-                </td>
-              </tr>
+        <div class="pub-list" id="pubList">
 
+          <!-- ===== EMBODIED & ROBOTICS ===== -->
+          <article class="pub" data-cat="embodied">
+            <div class="pub-figure">
+              <a href="https://syuan8889.github.io/AGLR-project/" target="_blank" rel="noopener" aria-label="AGLR project page">
+                <img src="images/aglr.png" alt="AGLR humanoid motion generation and editing overview" loading="lazy">
+                <span class="figure-overlay">Project page ↗</span>
+              </a>
+              <span class="cat-badge cat-embodied">Embodied</span>
+            </div>
+            <div class="pub-info">
+              <div class="pub-head">
+                <a href="https://arxiv.org/abs/2611.34519" target="_blank" rel="noopener" class="pub-title">AGLR: Attribute-Guided Latent Refinement for Fine-Grained Humanoid Motion Generation and Editing</a>
+                <span class="venue venue-top">arXiv</span>
+              </div>
+              <p class="pub-authors">Shuai Yuan, Yuwei Gui, <strong>Mingshuang Luo</strong>, Zhuo Li, Siyuan Meng, Wenhao Cui, RuiBing Hou, Bingpeng Ma</p>
+              <p class="pub-meta"><span class="venue">arXiv preprint</span> · 2026 <span class="cat-inline cat-embodied">Embodied &amp; Robotics</span></p>
+              <p class="pub-desc">A unified framework for fine-grained humanoid motion generation and editing via source-anchored latent refinement. A compact 21-channel geometric interface enables composable, time-varying control of limb extents, torso orientation and root trajectories, with single-pass editing in 9.1 ms. Includes real-world deployment on a Unitree G1 robot.</p>
+              <div class="pub-links">
+                <a href="https://syuan8889.github.io/AGLR-project/" target="_blank" rel="noopener">Project page</a>
+                <a href="https://arxiv.org/abs/2611.34519" target="_blank" rel="noopener">arXiv</a>
+              </div>
+            </div>
+          </article>
 
-              <tr>
-                <td style="padding-left:18px;padding-right:20px;width:20%;vertical-align:middle"><img
-                    src="./images/xiangtangdaxue.png" width="100" alt="Xiangtan University logo"></td>
-                <td width="80%" style="vertical-align:middle">
-                  <strong><a href="https://www.xtu.edu.cn/" target="_blank">
-                      <span class="papertitle">XiangTan
-                        University</span>
-                    </a></strong>
-                  <br> <em>2014.09 - 2018.06, Xiangtan</em><br> I received
-                  my <strong>B.S Degree</strong> of Electric Information Science and Technology in 2018.
-                </td>
-              </tr>
+          <article class="pub pub-wide-figure" data-cat="embodied">
+            <div class="pub-figure">
+              <a href="https://arxiv.org/abs/2604.19105" target="_blank" rel="noopener" aria-label="EgoMotion paper">
+                <img src="images/egomotion.png" alt="EgoMotion: egocentric observations conditioned on language generate 3D human motion" loading="lazy">
+                <span class="figure-overlay">Read paper ↗</span>
+              </a>
+              <span class="cat-badge cat-embodied">Embodied</span>
+            </div>
+            <div class="pub-info">
+              <div class="pub-head">
+                <a href="https://arxiv.org/abs/2604.19105" target="_blank" rel="noopener" class="pub-title">EgoMotion: Hierarchical Vision-Language Learning and Diffusion for Egocentric Motion Generation</a>
+                <span class="venue venue-top">TPAMI</span>
+              </div>
+              <p class="pub-authors">Ruibing Hou, Mingyue Zhou, Yuwei Gui, <strong>Mingshuang Luo</strong>, Bingpeng Ma, Hong Chang, Shiguang Shan, Xilin Chen</p>
+              <p class="pub-meta"><span class="venue">IEEE TPAMI</span> · 2026 <span class="cat-inline cat-embodied">Embodied &amp; Robotics</span></p>
+              <p class="pub-desc">Investigates egocentric vision-language motion generation for embodied intelligence: a two-stage framework decouples VLM-based cognitive reasoning (motion primitives) from diffusion-based motor control to resolve reasoning–generation entanglement.</p>
+              <div class="pub-links">
+                <a href="https://arxiv.org/abs/2604.19105" target="_blank" rel="noopener">arXiv</a>
+                <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=zh-CN&amp;user=LeSGNnMAAAAJ&amp;citation_for_view=LeSGNnMAAAAJ:K3LRdlH-MEoC" target="_blank" rel="noopener">Scholar</a>
+              </div>
+            </div>
+          </article>
 
-            </tbody>
-          </table>
+          <!-- ===== MOTION GENERATION ===== -->
+          <article class="pub" data-cat="motion">
+            <div class="pub-figure">
+              <a href="https://sun-happy-ykx.github.io/FlashMotion-Project/" target="_blank" rel="noopener" aria-label="FlashMotion project page">
+                <img src="images/flashmotion.webp" alt="FlashMotion ultra-fast long-term 3D motion generation" loading="lazy">
+                <span class="figure-overlay">Project page ↗</span>
+              </a>
+              <span class="cat-badge cat-motion">Motion Generation</span>
+            </div>
+            <div class="pub-info">
+              <div class="pub-head">
+                <a href="https://arxiv.org/abs/2611.13626" target="_blank" rel="noopener" class="pub-title">FlashMotion: Ultra-Fast Long-Term 3D Motion Generation</a>
+                <span class="venue venue-top">arXiv</span>
+              </div>
+              <p class="pub-authors">Kaixing Yang, Xulong Tang, Ronghui Li, Xiangyue Zhang, Ziqiao Peng, <strong>Mingshuang Luo</strong>, Chenxi Zhao, Haoyu Wu, Ju Fan, Hongyan Liu, Puwei Wang, Zijiao Zeng, Jun He</p>
+              <p class="pub-meta"><span class="venue">arXiv preprint</span> · 2026 <span class="cat-inline cat-motion">Motion Generation</span></p>
+              <p class="pub-desc">A co-designed framework for high-quality long-horizon 3D motion generation under strict inference budgets, covering text-to-motion, music-to-dance and speech-to-gesture. Introduces a 3D motion-space MeanFlow formulation and a lightweight non-autoregressive BiMamba architecture.</p>
+              <div class="pub-links">
+                <a href="https://sun-happy-ykx.github.io/FlashMotion-Project/" target="_blank" rel="noopener">Project page</a>
+                <a href="https://arxiv.org/abs/2611.13626" target="_blank" rel="noopener">arXiv</a>
+              </div>
+            </div>
+          </article>
 
-          <!-- Selected Awards and Honors
-          <br>
-          <heading>Awards and Honors</heading><br>
-          <table
-            style="width:90%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-            <tbody>
+          <article class="pub pub-wide-figure" data-cat="motion">
+            <div class="pub-figure">
+              <a href="https://arxiv.org/abs/2509.23635" target="_blank" rel="noopener" aria-label="MotionVerse paper">
+                <img src="images/motionverse.png" alt="MotionVerse large motion-language model architecture" loading="lazy">
+                <span class="figure-overlay">Read paper ↗</span>
+              </a>
+              <span class="cat-badge cat-motion">Motion Generation</span>
+            </div>
+            <div class="pub-info">
+              <div class="pub-head">
+                <a href="https://arxiv.org/abs/2509.23635" target="_blank" rel="noopener" class="pub-title">MotionVerse: A Unified Multimodal Framework for Motion Comprehension, Generation and Editing</a>
+                <span class="venue venue-top">arXiv</span>
+              </div>
+              <p class="pub-authors">Ruibing Hou, <strong>Mingshuang Luo</strong>, Hongyu Pan, Hong Chang, Shiguang Shan</p>
+              <p class="pub-meta"><span class="venue">arXiv preprint</span> · 2025 <span class="cat-inline cat-motion">Motion Generation</span></p>
+              <p class="pub-desc">An LLM-based unified framework that comprehends, generates and edits human motion in single- and multi-person scenarios, with residual-quantized motion tokenization, Delay Parallel Modeling and a dual-tower architecture to mitigate modality interference.</p>
+              <div class="pub-links">
+                <a href="https://arxiv.org/abs/2509.23635" target="_blank" rel="noopener">arXiv</a>
+              </div>
+            </div>
+          </article>
 
-              <tr>
-                <td style="padding:0px;width:100%;vertical-align:middle">
-                  <p>
-                  </p>
-                  <li>2025: Academic Innovation Award of Wuhan University </a> (15,000RMB¥,
-                    Top 1%)</li>
-                  <p></p>
-                  <p>
-                  </p>
-                  <li>2024: NSFC Basic Research Project for Youth Scholars
-                    </a> (300,000RMB¥)</li>
-                  <p></p>
-                  <p>
-                  </p>
-                  <li>2023: <a href="https://www.sohu.com/a/745941721_121123740"> Lei
-                      Jun Excellence Scholarship </a> (<strong>100,000RMB¥,
-                      Top 0.1‰</strong>)</li>
-                  <p></p>
-                  <p>
-                  </p>
-                  <li>2023: Wang Zhizhuo Innovative Talent Award
-                    (8,000RMB¥, Top 1%)</li>
-                  <p></p>
-                  <p>
-                  </p>
-                  <li>2022: National Scholarship (<strong>Highest
-                      Honor</strong> for Master students in China,
-                    10,000RMB¥, Top 3%)</li>
-                  <p></p>
-                  <p>
-                  </p>
-                  <li>2022: First-class Scholarship of Wuhan University
-                    (5,000RMB¥, Top 10%)</li>
-                  <p></p>
-                  <p>
-                  </p>
-                  <li>2021: First-class Scholarship of Wuhan University
-                    (5,000RMB¥, Top 10%)</li>
-                  <p></p>
-                  <p>
-                  </p>
-                  <li>2021: 1<sup>st</sup> Runner-up of <a
-                      href="https://sutdcv.github.io/multi-modal-video-reasoning/#/leaderboard">ICCV
-                      2021 MMVRAC Challenge</a> (Track 2 and Track 3)</li>
-                  <p></p>
-                  <p>
-                  </p>
-                  <li>2020: Outstanding graduates of Southeast
-                    University (Top 3%)</li>
-                  <p></p>
-                  <p>
-                  </p>
-                  <li>2019: Meritorious Winner - Mathematical Contest In
-                    Modeling & Interdisciplinary Contest In Modeling,
-                    2019</li>
-                  <p></p>
-                  <p>
-                  </p>
-                  <li>2018: National Scholarship (<strong>Highest
-                      Honor</strong> for undergraduates in China, 8,000RMB¥,
-                    Top 3%)</li>
-                  <p></p>
-                </td>
-              </tr>
-            </tbody>
-          </table> -->
+          <!-- ===== VIDEO & ANIMATION ===== -->
+          <article class="pub" data-cat="video">
+            <div class="pub-figure">
+              <a href="https://grisoon.github.io/DreamActor-M2/" target="_blank" rel="noopener" aria-label="DreamActor-M2 project page">
+                <img src="images/dreamactor-m2.png" alt="DreamActor-M2 preview" loading="lazy">
+                <span class="figure-overlay">Project page ↗</span>
+              </a>
+              <span class="cat-badge cat-video">Video &amp; Animation</span>
+            </div>
+            <div class="pub-info">
+              <div class="pub-head">
+                <a href="https://grisoon.github.io/DreamActor-M2/" target="_blank" rel="noopener" class="pub-title">DreamActor-M2: Universal Character Image Animation via Spatiotemporal In-Context Learning</a>
+                <span class="venue venue-top">SIGGRAPH</span>
+              </div>
+              <p class="pub-authors"><strong>Mingshuang Luo*</strong>, Shuang Liang*, Zhengkun Rong*, Yuxuan Luo†, Tianshu Hu§, Ruibing Hou§, Hong Chang, Yong Li, Yuan Zhang, Mingyuan Gao</p>
+              <p class="pub-meta"><span class="venue">SIGGRAPH</span> · 2026 <span class="cat-inline cat-video">Video &amp; Animation</span></p>
+              <p class="pub-desc">A universal character image animation framework that reformulates motion conditioning as a spatiotemporal in-context learning task, enabling pose-free, end-to-end motion transfer directly from raw videos.</p>
+              <div class="pub-links">
+                <a href="https://grisoon.github.io/DreamActor-M2/" target="_blank" rel="noopener">Project page</a>
+                <a href="https://arxiv.org/abs/2601.21716" target="_blank" rel="noopener">arXiv</a>
+              </div>
+            </div>
+          </article>
 
-          <hr>
-          <p style="text-align:center">
-            <a href="https://clustrmaps.com/site/1bbtb" title="Visit tracker"><img
-                src="https://clustrmaps.com/map_v2.png?cl=be8670&amp;w=400&amp;t=tt&amp;d=qZS4ggcBQIgR4I9SYbVQoi-6xMTgYyMGlUnPAq-jWv4&amp;co=ffffff&amp;ct=bd5d38" alt="Visitor map"></a>
-          </p>
+          <article class="pub" data-cat="video">
+            <div class="pub-figure">
+              <a href="https://grisoon.github.io/FlowAct-R1/" target="_blank" rel="noopener" aria-label="FlowAct-R1 project page">
+                <img src="images/flowact-r1.png" alt="FlowAct-R1 preview" loading="lazy">
+                <span class="figure-overlay">Project page ↗</span>
+              </a>
+              <span class="cat-badge cat-video">Video &amp; Animation</span>
+            </div>
+            <div class="pub-info">
+              <div class="pub-head">
+                <a href="https://grisoon.github.io/FlowAct-R1/" target="_blank" rel="noopener" class="pub-title">FlowAct-R1: Towards Interactive Humanoid Video Generation</a>
+                <span class="venue venue-top">arXiv</span>
+              </div>
+              <p class="pub-authors">Lizhen Wang, Yongming Zhu, Zhipeng Ge, Youwei Zheng, Longhao Zhang, Tianshu Hu, Shiyang Qin, <strong>Mingshuang Luo</strong>, Jiaxu Zhang, Xin Chen, Yulong Wang, Zerong Zheng, Jianwen Jiang, Chao Liang, Weifeng Chen, Xing Wang, Yuan Zhang, Mingyuan Gao</p>
+              <p class="pub-meta"><span class="venue">arXiv preprint</span> · 2026 <span class="cat-inline cat-video">Video &amp; Animation</span></p>
+              <p class="pub-desc">A framework for real-time interactive humanoid video generation with an MMDiT architecture and chunkwise diffusion forcing, achieving a stable 25 fps at 480p with ~1.5 s time-to-first-frame and fine-grained full-body control.</p>
+              <div class="pub-links">
+                <a href="https://grisoon.github.io/FlowAct-R1/" target="_blank" rel="noopener">Project page</a>
+                <a href="https://arxiv.org/abs/2601.10103" target="_blank" rel="noopener">arXiv</a>
+              </div>
+            </div>
+          </article>
 
-          <!-- Aknowledgements -->
-          <p style="text-align:center">
-            This homepage is designed based on <a href="https://jonbarron.info/">Jon Barron</a>'s website and
-            deployed on <a href="https://pages.github.com/">Github
-              Pages</a>. Last updated: Aug. 2026
+          <!-- ===== REPRESENTATION ===== -->
+          <article class="pub" data-cat="rep">
+            <div class="pub-figure">
+              <a href="https://arxiv.org/abs/2601.13133" target="_blank" rel="noopener" aria-label="CLASP paper">
+                <img src="images/clasp.png" alt="CLASP preview" loading="lazy">
+                <span class="figure-overlay">Read paper ↗</span>
+              </a>
+              <span class="cat-badge cat-rep">Representation</span>
+            </div>
+            <div class="pub-info">
+              <div class="pub-head">
+                <a href="https://arxiv.org/abs/2601.13133" target="_blank" rel="noopener" class="pub-title">CLIP-Guided Adaptable Self-Supervised Learning for Human-Centric Visual Tasks</a>
+                <span class="venue venue-top">TMM</span>
+              </div>
+              <p class="pub-authors"><strong>Mingshuang Luo</strong>, Ruibing Hou*, Bo Chao, Hong Chang, Zimo Liu*, Yaowei Wang, Shiguang Shan</p>
+              <p class="pub-meta"><span class="venue">IEEE TMM</span> · 2026 <span class="cat-inline cat-rep">Representation Learning</span></p>
+              <p class="pub-desc">CLASP (CLIP-guided Adaptable Self-suPervised learning), a framework for unsupervised pretraining in human-centric visual tasks.</p>
+              <div class="pub-links">
+                <a href="https://arxiv.org/abs/2601.13133" target="_blank" rel="noopener">Paper</a>
+                <a href="https://arxiv.org/abs/2601.13133" target="_blank" rel="noopener">arXiv</a>
+              </div>
+            </div>
+          </article>
 
-            <br>
-            © 2026 Mingshuang Luo
-罗明双     </p>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+          <!-- ===== MOTION GENERATION (cont.) ===== -->
+          <article class="pub" data-cat="motion">
+            <div class="pub-figure">
+              <a href="https://arxiv.org/abs/2411.14951" target="_blank" rel="noopener" aria-label="Morph paper">
+                <img src="images/morph.png" alt="Morph preview" loading="lazy">
+                <span class="figure-overlay">Read paper ↗</span>
+              </a>
+              <span class="cat-badge cat-motion">Motion Generation</span>
+            </div>
+            <div class="pub-info">
+              <div class="pub-head">
+                <a href="https://arxiv.org/abs/2411.14951" target="_blank" rel="noopener" class="pub-title">Morph: A Motion-free Physics Optimization Framework for Human Motion Generation</a>
+                <span class="venue venue-top">ICCV</span>
+              </div>
+              <p class="pub-authors">Zhuo Li*, <strong>Mingshuang Luo*</strong>, Ruibing Hou†, Xin Zhao, Hao Liu, Hong Chang, Zimo Liu, Chen Li</p>
+              <p class="pub-meta"><span class="venue">ICCV</span> · 2025 <span class="cat-inline cat-motion">Motion Generation</span></p>
+              <p class="pub-desc">A Motion-Free physics optimization framework with a Motion Generator and a Motion Physics Refinement module, enhancing physical plausibility without relying on expensive real-world motion data.</p>
+              <div class="pub-links">
+                <a href="https://arxiv.org/abs/2411.14951" target="_blank" rel="noopener">Paper</a>
+                <a href="https://arxiv.org/abs/2411.14951" target="_blank" rel="noopener">arXiv</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pub" data-cat="motion">
+            <div class="pub-figure">
+              <a href="https://arxiv.org/abs/2405.16273" target="_blank" rel="noopener" aria-label="M3GPT paper">
+                <img src="images/m3gpt.png" alt="M3GPT preview" loading="lazy">
+                <span class="figure-overlay">Read paper ↗</span>
+              </a>
+              <span class="cat-badge cat-motion">Motion Generation</span>
+            </div>
+            <div class="pub-info">
+              <div class="pub-head">
+                <a href="https://arxiv.org/abs/2405.16273" target="_blank" rel="noopener" class="pub-title">M<sup>3</sup>GPT: An Advanced Multimodal, Multitask Framework for Motion Comprehension and Generation</a>
+                <span class="venue venue-top">NeurIPS</span>
+              </div>
+              <p class="pub-authors"><strong>Mingshuang Luo</strong>, Ruibing Hou*, Zhuo Li, Hong Chang, Zimo Liu, Yaowei Wang, Shiguang Shan</p>
+              <p class="pub-meta"><span class="venue">NeurIPS</span> · 2024 <span class="cat-inline cat-motion">Motion Generation</span></p>
+              <p class="pub-desc">An advanced Multimodal, Multitask framework for Motion comprehension and generation.</p>
+              <div class="pub-links">
+                <a href="https://arxiv.org/abs/2405.16273" target="_blank" rel="noopener">Paper</a>
+                <a href="https://arxiv.org/abs/2405.16273" target="_blank" rel="noopener">arXiv</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ===== SPEECH & EARLIER WORK ===== -->
+          <article class="pub pub-compact" data-cat="speech">
+            <div class="pub-info">
+              <div class="pub-head">
+                <span class="pub-title">CELA-MFP: a contrast-enhanced and label-adaptive framework for multi-functional therapeutic peptides prediction</span>
+                <span class="venue venue-top">Bioinformatics</span>
+              </div>
+              <p class="pub-authors">Y Fang, <strong>M Luo</strong>, Z Ren, L Wei, DQ Wei</p>
+              <p class="pub-meta"><span class="venue">Briefings in Bioinformatics</span> · 2024 <span class="cat-inline cat-speech">Earlier Work</span></p>
+              <div class="pub-links"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=zh-CN&amp;user=LeSGNnMAAAAJ&amp;citation_for_view=LeSGNnMAAAAJ:RHpTSmoSYBkC" target="_blank" rel="noopener">Scholar</a></div>
+            </div>
+          </article>
+
+          <article class="pub pub-compact" data-cat="speech">
+            <div class="pub-info">
+              <div class="pub-head">
+                <span class="pub-title">Method and apparatus for training neural network, and method and apparatus for audio processing</span>
+                <span class="venue venue-top">Patent</span>
+              </div>
+              <p class="pub-authors">W Kang, P Daniel, F KUANG, L GUO, Z YAO, <strong>M LUO</strong></p>
+              <p class="pub-meta"><span class="venue">US Patent 12,327,547</span> · 2025 <span class="cat-inline cat-speech">Speech &amp; Audio</span></p>
+            </div>
+          </article>
+
+          <article class="pub pub-compact" data-cat="speech">
+            <div class="pub-info">
+              <div class="pub-head">
+                <span class="pub-title">Method of training speech recognition model, electronic device and storage medium</span>
+                <span class="venue venue-top">Patent</span>
+              </div>
+              <p class="pub-authors">YAO Zengwei, GUO Liyong, <strong>LUO Mingshuang</strong>, W Quandong, K Yuxiang</p>
+              <p class="pub-meta"><span class="venue">US Patent 12,260,852</span> · 2025 <span class="cat-inline cat-speech">Speech &amp; Audio</span></p>
+            </div>
+          </article>
+
+          <article class="pub pub-compact" data-cat="speech">
+            <div class="pub-info">
+              <div class="pub-head">
+                <span class="pub-title">Fast and parallel decoding for transducer</span>
+                <span class="venue venue-top">ICASSP</span>
+              </div>
+              <p class="pub-authors">W Kang, L Guo, F Kuang, L Lin, <strong>M Luo</strong>, Z Yao, X Yang, P Zelasko, ...</p>
+              <p class="pub-meta"><span class="venue">ICASSP</span> · 2023 <span class="cat-inline cat-speech">Speech &amp; Audio</span></p>
+              <div class="pub-links"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=zh-CN&amp;user=LeSGNnMAAAAJ&amp;citation_for_view=LeSGNnMAAAAJ:UeHWp8X0CEIC" target="_blank" rel="noopener">Scholar</a></div>
+            </div>
+          </article>
+
+          <article class="pub pub-compact" data-cat="speech">
+            <div class="pub-info">
+              <div class="pub-head">
+                <span class="pub-title">Predicting multi-codebook vector quantization indexes for knowledge distillation</span>
+                <span class="venue venue-top">ICASSP</span>
+              </div>
+              <p class="pub-authors">L Guo, X Yang, Q Wang, Y Kong, Z Yao, F Cui, F Kuang, W Kang, <strong>L Lin</strong>, ...</p>
+              <p class="pub-meta"><span class="venue">ICASSP</span> · 2023 <span class="cat-inline cat-speech">Speech &amp; Audio</span></p>
+              <div class="pub-links"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=zh-CN&amp;user=LeSGNnMAAAAJ&amp;citation_for_view=LeSGNnMAAAAJ:qjMakFHDy7sC" target="_blank" rel="noopener">Scholar</a></div>
+            </div>
+          </article>
+
+          <article class="pub pub-compact" data-cat="speech">
+            <div class="pub-info">
+              <div class="pub-head">
+                <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=zh-CN&amp;user=LeSGNnMAAAAJ&amp;citation_for_view=LeSGNnMAAAAJ:IjCSPb-OGe4C" target="_blank" rel="noopener" class="pub-title">Pruned RNN-T for fast, memory-efficient ASR training</a>
+                <span class="venue venue-top">Interspeech</span>
+              </div>
+              <p class="pub-authors">F Kuang, L Guo, W Kang, <strong>L Lin</strong>, <strong>M Luo</strong>, Z Yao, D Povey</p>
+              <p class="pub-meta"><span class="venue">Interspeech</span> · 2022 <span class="cat-inline cat-speech">Speech &amp; Audio</span></p>
+              <div class="pub-links"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=zh-CN&amp;user=LeSGNnMAAAAJ&amp;citation_for_view=LeSGNnMAAAAJ:IjCSPb-OGe4C" target="_blank" rel="noopener">Scholar</a></div>
+            </div>
+          </article>
+
+          <article class="pub pub-compact" data-cat="speech">
+            <div class="pub-info">
+              <div class="pub-head">
+                <span class="pub-title">THE XIAOMI-TALKFREELY SYSTEM FOR AUDIO-VISUAL SPEECH RECOGNITION IN MISP CHALLENGE 2021</span>
+                <span class="venue venue-top">MISP</span>
+              </div>
+              <p class="pub-authors">Q Wang, X Cai, W Zhuang, Y Kong, Y Wang, J Wu, D Li, Z Yan, <strong>M Luo</strong>, ...</p>
+              <p class="pub-meta"><span class="venue">MISP Challenge</span> · 2022 <span class="cat-inline cat-speech">Speech &amp; Audio</span></p>
+              <div class="pub-links"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=zh-CN&amp;user=LeSGNnMAAAAJ&amp;citation_for_view=LeSGNnMAAAAJ:9yKSN-GCB0IC" target="_blank" rel="noopener">Scholar</a></div>
+            </div>
+          </article>
+
+          <article class="pub pub-compact" data-cat="speech">
+            <div class="pub-info">
+              <div class="pub-head">
+                <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=zh-CN&amp;user=LeSGNnMAAAAJ&amp;citation_for_view=LeSGNnMAAAAJ:u5HHmVD_uO8C" target="_blank" rel="noopener" class="pub-title">Synchronous Bidirectional Learning for Multilingual Lip Reading</a>
+                <span class="venue venue-top">BMVC</span>
+              </div>
+              <p class="pub-authors"><strong>M Luo</strong>, S Yang, X Chen, Z Liu, S Shan</p>
+              <p class="pub-meta"><span class="venue">BMVC</span> · 2020 <span class="cat-inline cat-speech">Speech &amp; Audio</span></p>
+              <div class="pub-links"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=zh-CN&amp;user=LeSGNnMAAAAJ&amp;citation_for_view=LeSGNnMAAAAJ:u5HHmVD_uO8C" target="_blank" rel="noopener">Scholar</a></div>
+            </div>
+          </article>
+
+          <article class="pub pub-compact" data-cat="speech">
+            <div class="pub-info">
+              <div class="pub-head">
+                <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=zh-CN&amp;user=LeSGNnMAAAAJ&amp;citation_for_view=LeSGNnMAAAAJ:u-x6o8ySG0sC" target="_blank" rel="noopener" class="pub-title">Pseudo-Convolutional Policy Gradient for Sequence-to-Sequence Lip-Reading</a>
+                <span class="venue venue-top">FG</span>
+              </div>
+              <p class="pub-authors"><strong>M Luo</strong>, S Yang, S Shan, X Chen</p>
+              <p class="pub-meta"><span class="venue">IEEE FG</span> · 2020 <span class="cat-inline cat-speech">Speech &amp; Audio</span></p>
+              <div class="pub-links"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=zh-CN&amp;user=LeSGNnMAAAAJ&amp;citation_for_view=LeSGNnMAAAAJ:u-x6o8ySG0sC" target="_blank" rel="noopener">Scholar</a></div>
+            </div>
+          </article>
+
+          <article class="pub pub-compact" data-cat="speech">
+            <div class="pub-info">
+              <div class="pub-head">
+                <span class="pub-title">Method and apparatus for audio processing, electronic device and storage medium</span>
+                <span class="venue venue-top">Patent</span>
+              </div>
+              <p class="pub-authors"><strong>LUO Mingshuang</strong>, F KUANG, GUO Liyong, L Lin, W Kang, YAO Zengwei, ...</p>
+              <p class="pub-meta"><span class="venue">US Patent App. 18/078,483</span> · 2023 <span class="cat-inline cat-speech">Speech &amp; Audio</span></p>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ---------- EXPERIENCE ---------- -->
+      <section id="experience" class="section reveal">
+        <h2 class="section-title"><span class="emoji">💼</span> Work Experience</h2>
+        <div class="timeline">
+
+          <div class="tl-item">
+            <div class="tl-logo"><img src="./images/tencent.svg" alt="Tencent logo" loading="lazy"></div>
+            <div class="tl-body">
+              <div class="tl-top"><a href="https://www.tencent.com/" target="_blank" rel="noopener" class="tl-org">Tencent</a><span class="tl-date">2026.07 – Present</span></div>
+              <div class="tl-role">AI Researcher</div>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-logo"><img src="./images/bytedance.svg" alt="ByteDance logo" loading="lazy"></div>
+            <div class="tl-body">
+              <div class="tl-top"><a href="https://www.bytedance.com/" target="_blank" rel="noopener" class="tl-org">ByteDance</a><span class="tl-date">2025.04 – 2026.01</span></div>
+              <div class="tl-role">Research Intern</div>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-logo"><img src="./images/xiaomi.svg" alt="Xiaomi logo" loading="lazy"></div>
+            <div class="tl-body">
+              <div class="tl-top"><a href="https://www.mi.com/index.html" target="_blank" rel="noopener" class="tl-org">Xiaomi Group</a><span class="tl-date">2021.06 – 2022.08</span></div>
+              <div class="tl-role">AI Algorithm Engineer</div>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-logo"><img src="./images/jd.svg" alt="JD Technology logo" loading="lazy"></div>
+            <div class="tl-body">
+              <div class="tl-top"><a href="https://www.jd.com/" target="_blank" rel="noopener" class="tl-org">JD Technology</a><span class="tl-date">2020.06 – 2020.09</span></div>
+              <div class="tl-role">Intern</div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ---------- EDUCATION ---------- -->
+      <section id="education" class="section reveal">
+        <h2 class="section-title"><span class="emoji">🎓</span> Education</h2>
+        <div class="timeline">
+
+          <div class="tl-item">
+            <div class="tl-logo"><img src="./images/ict.png" alt="ICT logo" loading="lazy"></div>
+            <div class="tl-body">
+              <div class="tl-top"><a href="https://www.ict.ac.cn/" target="_blank" rel="noopener" class="tl-org">Institute of Computing Technology (ICT), CAS</a><span class="tl-date">2022.08 – 2026.06</span></div>
+              <div class="tl-role">Ph.D. in Computer Science and Technology · Beijing</div>
+              <p class="tl-note">Research Advisors: Prof. <a href="https://scholar.google.com/citations?user=LX6MnNsAAAAJ&hl=zh-CN" target="_blank" rel="noopener">Hong Chang</a> and Associate Prof. <a href="https://scholar.google.com/citations?user=VfS4cisAAAAJ&hl=en" target="_blank" rel="noopener">Ruibing Hou</a></p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-logo"><img src="./images/cas.png" alt="UCAS logo" loading="lazy"></div>
+            <div class="tl-body">
+              <div class="tl-top"><a href="https://www.ucas.ac.cn/" target="_blank" rel="noopener" class="tl-org">University of Chinese Academy of Sciences (UCAS)</a><span class="tl-date">2018.09 – 2021.07</span></div>
+              <div class="tl-role">M.S. in Computer Technology · Beijing</div>
+              <p class="tl-note">Research Advisors: Prof. <a href="https://scholar.google.com/citations?user=Vkzd7MIAAAAJ&hl=zh-CN" target="_blank" rel="noopener">Shiguang Shan (IEEE Fellow)</a> and Associate Prof. <a href="https://scholar.google.com/citations?user=8wizL74AAAAJ&hl=en" target="_blank" rel="noopener">Shuang Yang</a></p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-logo"><img src="./images/xiangtangdaxue.png" alt="Xiangtan University logo" loading="lazy"></div>
+            <div class="tl-body">
+              <div class="tl-top"><a href="https://www.xtu.edu.cn/" target="_blank" rel="noopener" class="tl-org">Xiangtan University</a><span class="tl-date">2014.09 – 2018.06</span></div>
+              <div class="tl-role">B.S. in Electric Information Science and Technology · Xiangtan</div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ---------- FOOTER ---------- -->
+      <footer class="footer">
+        <a href="https://clustrmaps.com/site/1bbtb" title="Visit tracker" class="visitor-map" id="visitorMap" target="_blank" rel="noopener">
+          <img src="https://clustrmaps.com/map_v2.png?cl=be8670&w=400&t=tt&d=qZS4ggcBQIgR4I9SYbVQoi-6xMTgYyMGlUnPAq-jWv4&co=ffffff&ct=bd5d38" alt="Visitor map" onerror="this.parentElement.style.display='none'">
+        </a>
+        <p class="footer-credit">Designed with inspiration from <a href="https://sun-happy-ykx.github.io/yangkaixing.github.io/" target="_blank" rel="noopener">Kaixing Yang</a> &amp; <a href="https://jonbarron.info/" target="_blank" rel="noopener">Jon Barron</a>'s websites · Deployed on <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a></p>
+        <p class="footer-copy">© 2026 Mingshuang Luo 罗明双 · Last updated: Dec. 2026</p>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- back to top -->
+  <button class="to-top" id="toTop" title="Back to top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <script>
+    /* ---------- theme toggle ---------- */
+    var themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', function () {
+      var current = document.documentElement.getAttribute('data-theme');
+      var next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('ms-theme', next); } catch (e) { }
+    });
+
+    /* ---------- scroll progress ---------- */
+    var progressBar = document.getElementById('progressBar');
+    var toTop = document.getElementById('toTop');
+    function onScroll() {
+      var h = document.documentElement;
+      var scrolled = h.scrollTop || document.body.scrollTop;
+      var max = h.scrollHeight - h.clientHeight;
+      var pct = max > 0 ? (scrolled / max) * 100 : 0;
+      progressBar.style.width = pct + '%';
+      if (scrolled > 600) { toTop.classList.add('show'); } else { toTop.classList.remove('show'); }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    toTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* ---------- nav active state on scroll ---------- */
+    var sections = document.querySelectorAll('.section[id]');
+    var navLinks = document.querySelectorAll('.topnav a');
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var id = entry.target.id;
+          navLinks.forEach(function (link) {
+            link.classList.toggle('active', link.getAttribute('data-nav') === id);
+          });
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+    sections.forEach(function (s) { observer.observe(s); });
+
+    /* ---------- reveal on scroll (progressive enhancement) ---------- */
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(function (el) {
+      var rect = el.getBoundingClientRect();
+      // Only animate sections that start below the fold; keep above-the-fold content visible.
+      if (rect.top > window.innerHeight * 0.9) {
+        el.classList.add('will-reveal');
+        revealObserver.observe(el);
+      }
+    });
+
+    /* ---------- news expand ---------- */
+    var newsToggle = document.getElementById('newsToggle');
+    var newsList = document.getElementById('newsList');
+    newsToggle.addEventListener('click', function () {
+      var expanded = newsList.classList.toggle('expanded');
+      newsToggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      newsToggle.querySelector('span').textContent = expanded ? 'Show less' : 'Show all news';
+      newsToggle.classList.toggle('open', expanded);
+    });
+
+    /* ---------- publication filters ---------- */
+    var filters = document.getElementById('filters');
+    var pubs = document.querySelectorAll('.pub');
+    filters.addEventListener('click', function (e) {
+      var btn = e.target.closest('.filter');
+      if (!btn) return;
+      var filter = btn.getAttribute('data-filter');
+      filters.querySelectorAll('.filter').forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      pubs.forEach(function (pub) {
+        var match = filter === 'all' || pub.getAttribute('data-cat') === filter;
+        pub.classList.toggle('hidden', !match);
+      });
+    });
+
+    /* ---------- subtle click sparkle (kept from original) ---------- */
+    var sparkles = ['✨', '🤖', '🥳', '👋', '💓', '👽', '😻', '💪'];
+    var sparkIdx = 0;
+    document.addEventListener('click', function (event) {
+      if (event.target.closest('a, button')) return;
+      var el = document.createElement('span');
+      el.textContent = sparkles[sparkIdx++ % sparkles.length];
+      el.className = 'sparkle';
+      var x = event.clientX, y = event.clientY;
+      var color = 'hsl(' + Math.floor(Math.random() * 360) + ',70%,55%)';
+      el.style.cssText = 'left:' + x + 'px;top:' + y + 'px;color:' + color;
+      document.body.appendChild(el);
+      var a = 1, s = 1;
+      var timer = setInterval(function () {
+        a -= 0.02; s += 0.02; y -= 1.2;
+        el.style.opacity = a;
+        el.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+        el.style.top = y + 'px';
+        if (a <= 0) { clearInterval(timer); el.remove(); }
+      }, 16);
+    });
+  </script>
 </body>
+
 </html>
